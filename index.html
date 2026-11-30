@@ -145,6 +145,67 @@
             color: var(--peach);
             font-weight: 600;
         }
+        /* ===== Sección de información del evento ===== */
+        
+        .info-section {
+            margin-bottom: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            animation: fadeUp 0.9s ease 0.15s both;
+        }
+        
+        .info-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(10px);
+            border-radius: 18px;
+            padding: 22px 20px;
+            text-align: center;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(246, 98, 4, 0.55);
+        }
+        
+        .info-card .icon {
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .info-card .info-title {
+            display: block;
+            color: var(--peach);
+            font-weight: 800;
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        
+        .info-card .info-value {
+            display: block;
+            font-weight: 700;
+            font-size: 1rem;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, 0.92);
+        }
+        
+        .info-card .info-extra {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .info-card.cost .info-value {
+            color: var(--orange);
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
         /* ===== Logo como marca de agua (fondo del formulario) ===== */
         
         .form-area {
@@ -522,6 +583,34 @@
             </div>
         </header>
 
+        <!-- ===== INFORMACIÓN DEL EVENTO ===== -->
+        <section class="info-section" aria-label="Información del evento">
+            <div class="info-card">
+                <span class="icon">📅</span>
+                <span class="info-title">Día de la carrera</span>
+                <span class="info-value">Domingo 10 de enero de 2027</span>
+                <span class="info-extra">Salida y meta en la escuela anfitriona</span>
+            </div>
+            <div class="info-card cost">
+                <span class="icon">🎟️</span>
+                <span class="info-title">Costo de inscripción</span>
+                <span class="info-value">Q50.00</span>
+                <span class="info-extra">Incluye playera y número de corredor</span>
+            </div>
+            <div class="info-card">
+                <span class="icon">🕗</span>
+                <span class="info-title">Inscripciones</span>
+                <span class="info-value">Mismo día del evento</span>
+                <span class="info-extra">Desde las 6:00 AM en la sede</span>
+            </div>
+            <div class="info-card">
+                <span class="icon">📍</span>
+                <span class="info-title">Lugar</span>
+                <span class="info-value">Escuela Oficial Rural Mixta de Aldea Sigüila</span>
+                <span class="info-extra">San Juan Ostuncalco, Quetzaltenango</span>
+            </div>
+        </section>
+
         <!-- ===== FORMULARIO (con logo de fondo) ===== -->
         <div class="form-area">
             <!-- Logo como marca de agua detrás del formulario -->
@@ -656,7 +745,8 @@
         <!-- ===== Ubicación (Google Maps) ===== -->
         <div class="map-box">
             <div class="map-caption">
-                <strong>📍 Ubicación de la salida y meta</strong>
+                <strong>📍 Ubicación de la salida y meta</strong><br />
+                Escuela Oficial Rural Mixta de Aldea Sigüila, San Juan Ostuncalco, Quetzaltenango
             </div>
             <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d61689.57425025727!2d-91.62827286898622!3d14.903718780540263!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x858e995d0c2d62c7%3A0x375f8c17c1680d0a!2sEscuela%20Oficial%20Mixta%20Aldea%20Sig%C3%BCila!5e0!3m2!1ses!2sgt!4v1794281707564!5m2!1ses!2sgt"
                 loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -853,10 +943,11 @@
             const rows = [
                 ["CATEGORÍA", d.Categoria || "—"],
                 ["TALLA DE PLAYERA", d.Talla || "—"],
+                ["COSTO DE INSCRIPCIÓN", "Q50.00"],
                 ["DOCUMENTO", d.Documento || "No proporcionado"]
             ];
 
-            let y = 1150;
+            let y = 1120;
             rows.forEach(([label, value]) => {
                 ctx.textAlign = "left";
                 ctx.fillStyle = "#F7A85D";
@@ -871,21 +962,23 @@
                 }
                 if (v !== value) v += "…";
                 ctx.fillText(v, 160, y + 54);
-                y += 150;
+                y += 140;
             });
 
             // ===== PIE =====
             ctx.textAlign = "center";
             ctx.fillStyle = "rgba(255,255,255,0.6)";
             ctx.font = "600 26px 'Segoe UI', sans-serif";
-            ctx.fillText("📅 10 de enero de 2027", W / 2, H - 170);
-            ctx.fillText("Escuela Oficial Mixta Aldea Sigüila", W / 2, H - 130);
+            ctx.fillText("📅 10 de enero de 2027", W / 2, H - 200);
+            ctx.fillText("Inscripción el mismo día desde las 6:00 AM", W / 2, H - 162);
+            ctx.fillText("Escuela Oficial Rural Mixta de Aldea Sigüila", W / 2, H - 124);
+            ctx.fillText("San Juan Ostuncalco, Quetzaltenango", W / 2, H - 86);
 
             // Código de registro único
             const code = "REG-" + Date.now().toString(36).toUpperCase();
             ctx.fillStyle = "rgba(255,255,255,0.45)";
             ctx.font = "700 24px 'Segoe UI', sans-serif";
-            ctx.fillText(code, W / 2, H - 70);
+            ctx.fillText(code, W / 2, H - 40);
 
             // Logo (si existe logo.png en la carpeta); dibuja y descarga al terminar
             let logoCargado = false;
