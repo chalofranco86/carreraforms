@@ -206,6 +206,79 @@
             font-size: 1.5rem;
             font-weight: 900;
         }
+        /* ===== Sección identidad de la carrera ===== */
+        
+        .identity-section {
+            margin-top: 26px;
+            position: relative;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background:
+                radial-gradient(circle at 85% 15%, rgba(246, 98, 4, 0.15), transparent 50%),
+                radial-gradient(circle at 10% 90%, rgba(247, 168, 93, 0.12), transparent 55%),
+                rgba(1, 34, 44, 0.65);
+            padding: 40px 34px;
+            text-align: center;
+            animation: fadeUp 0.9s ease 0.35s both;
+        }
+        
+        .identity-section .identity-icon {
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 14px;
+        }
+        
+        .identity-section h2 {
+            color: var(--peach);
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+        
+        .identity-section h2::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 4px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--orange), var(--peach));
+            margin: 14px auto 0;
+        }
+        
+        .identity-section p {
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 0.98rem;
+            line-height: 1.75;
+            margin-bottom: 18px;
+        }
+        
+        .identity-section p:first-of-type {
+            color: var(--peach);
+            font-weight: 700;
+            font-style: italic;
+            font-size: 1.05rem;
+        }
+        
+        .identity-section .identity-closing {
+            margin-top: 26px;
+            margin-bottom: 0;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            background: rgba(246, 98, 4, 0.12);
+            border: 1px solid rgba(246, 98, 4, 0.35);
+            border-radius: 14px;
+            padding: 18px 20px;
+        }
+        
+        @media (max-width: 560px) {
+            .identity-section {
+                padding: 28px 20px;
+            }
+        }
         /* ===== Logo como marca de agua (fondo del formulario) ===== */
         
         .form-area {
@@ -678,16 +751,15 @@
                             <label for="categoria">Categoría *</label>
                             <select id="categoria" name="Categoria" required>
                                 <option value="">Seleccionar…</option>
-                                <option>Juvenil (15–19 años)</option>
-                                <option>Libre (20–39 años)</option>
-                                <option>Master (40+ años)</option>
+                                <option>Juvenil (17 años)</option>
+                                <option>Libre (18–40 años)</option>
+                                <option>Master (41+ años)</option>
                             </select>
                         </div>
                         <div>
                             <label for="talla">Talla de playera *</label>
                             <select id="talla" name="Talla" required>
                                 <option value="">Seleccionar…</option>
-                                <option>Youth</option>
                                 <option>S</option>
                                 <option>M</option>
                                 <option>L</option>
@@ -737,14 +809,25 @@
         <!-- ===== Ubicación (Google Maps) ===== -->
         <div class="map-box">
             <div class="map-caption">
-                <strong>📍 Ubicación de la salida y meta</strong><br />
+                <strong>📍 ¿Cómo llegar? Ubicación de la salida y meta</strong><br />
                 Escuela Oficial Rural Mixta de Aldea Sigüila, San Juan Ostuncalco, Quetzaltenango
             </div>
             <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d61689.57425025727!2d-91.62827286898622!3d14.903718780540263!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x858e995d0c2d62c7%3A0x375f8c17c1680d0a!2sEscuela%20Oficial%20Mixta%20Aldea%20Sig%C3%BCila!5e0!3m2!1ses!2sgt!4v1794281707564!5m2!1ses!2sgt"
                 loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
 
-        <footer>CARRERA DE AÑO NUEVO 2027 · Todos los derechos reservados</footer>
+        <!-- ===== IDENTIDAD DE LA CARRERA ===== -->
+        <section class="identity-section" aria-label="Identidad de la carrera">
+            <span class="identity-icon">🏔️</span>
+            <h2>La identidad de esta edición</h2>
+            <p>La esencia de esta edición nace de los paisajes que hacen único al occidente de Guatemala.</p>
+            <p>Quetzaltenango es una región privilegiada por su riqueza natural, rodeada de montañas, bosques y vistas que acompañan a nuestros corredores durante todo el recorrido. Por ello, hemos decidido que las montañas sean el elemento central de la identidad visual de esta edición.</p>
+            <p>Cada color utilizado en nuestra campaña representa los amaneceres y atardeceres que iluminan nuestras cumbres, mientras que cada diseño busca transmitir la fuerza, la grandeza y la inspiración que encontramos en la naturaleza que nos rodea.</p>
+            <p>Más que una carrera, queremos que esta edición sea una celebración del entorno que nos identifica y del orgullo de correr en una de las regiones más bellas de Guatemala.</p>
+            <p class="identity-closing">🏔️ ¡Prepárate para conquistar tus propios desafíos entre montañas y naturaleza este próximo 10 de enero de 2027! 🏃‍♀️🏃‍♂️</p>
+        </section>
+
+        <footer>CARRERA DE AÑO NUEVO 2027 · ESPACIO MARKETING & PUBLICIDAD · Todos los derechos reservados</footer>
     </div>
 
     <script>
